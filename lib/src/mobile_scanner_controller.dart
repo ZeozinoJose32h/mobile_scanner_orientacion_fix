@@ -192,19 +192,23 @@ class MobileScannerController extends ValueNotifier<MobileScannerState> {
           value = value.copyWith(zoomScale: zoomScale);
         });
 
-    if (MobileScannerPlatform.instance
-        case final MethodChannelMobileScanner implementation
-        when defaultTargetPlatform != TargetPlatform.macOS) {
-      _deviceOrientationSubscription = implementation
-          .deviceOrientationChangedStream
-          .listen((DeviceOrientation orientation) {
-            if (_isDisposed) {
-              return;
-            }
-
-            value = value.copyWith(deviceOrientation: orientation);
-          });
-    }
+    // PATCH: Listener de orientação desabilitado para evitar rotação da câmera
+    // Comentado para manter orientação fixa (portrait) quando necessário
+    // Aplicado em: 19/11/2024
+    // Motivo: Resolver problema de rotação automática da câmera no scanner
+    // if (MobileScannerPlatform.instance
+    //     case final MethodChannelMobileScanner implementation
+    //     when defaultTargetPlatform != TargetPlatform.macOS) {
+    //   _deviceOrientationSubscription = implementation
+    //       .deviceOrientationChangedStream
+    //       .listen((DeviceOrientation orientation) {
+    //         if (_isDisposed) {
+    //           return;
+    //         }
+    //
+    //         value = value.copyWith(deviceOrientation: orientation);
+    //       });
+    // }
   }
 
   void _throwIfNotInitialized() {
